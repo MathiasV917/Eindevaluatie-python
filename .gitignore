@@ -11,6 +11,7 @@ __pycache__/
 .vscode/
 .spyproject/
 
-# Sensitive data
+# Sensitive data / local files
 settings.py
 exports/
+data/*.db
