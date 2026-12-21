@@ -4,10 +4,10 @@ from dataclasses import dataclass
 class Match:
     id: int | None
     game_id: int
-    datum: str
-    resultaat: str
+    date: str
+    result: str
     score: str
-    notitie: str = ""
+    note: str = ""
 
     def __str__(self) -> str:
-        return f"{self.datum} | {self.resultaat:<4} | Score: {self.score:<8} | {self.notitie}"
+        return f"{self.date} | {self.result:<4} | Score: {self.score:<8} | {self.note}"
