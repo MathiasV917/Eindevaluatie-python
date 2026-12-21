@@ -1,0 +1,16 @@
+# Environment
+.venv/
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.spyproject/
+
+# Sensitive data
+settings.py
+exports/
