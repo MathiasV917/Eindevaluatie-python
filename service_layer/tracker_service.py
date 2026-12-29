@@ -55,3 +55,6 @@ def export_matches_to_csv(filename: str = "matches_report.csv") -> str:
         writer.writerows(rows)
 
     return str(file_path)
+
+def remove_game(game_id: int) -> bool:
+    return game_repository.delete_game(game_id)

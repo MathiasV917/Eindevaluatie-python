@@ -11,6 +11,7 @@ def show_menu() -> None:
     print("4. Log a new match")
     print("5. View matches & winrate")
     print("6. Export report to CSV")
+    print("7. Delete a game")
     print("0. Exit")
     print("=" * 35)
 
@@ -52,7 +53,7 @@ def start_cli() -> None:
                 if result not in ("Win", "Loss", "Draw"):
                     print("Invalid result. Choose Win, Loss, or Draw.")
                     continue
-                score = input("Score / KDA (e.g. 13-9 or 18/10/5): ").strip()
+                score = input("Score / KDA: ").strip()
                 note = input("Short note (optional): ").strip()
                 tracker_service.register_match(game_id, result, score, note)
                 print("Match saved!")
@@ -77,6 +78,20 @@ def start_cli() -> None:
         elif choice == "6":
             file_path = tracker_service.export_matches_to_csv()
             print(f"Report exported to: {file_path}")
+
+        elif choice == "7":
+            try:
+                game_id = int(input("Game ID to delete: "))
+                confirm = input("This also deletes all matches for this game. Continue? (y/n): ").strip().lower()
+                if confirm == "y":
+                    if tracker_service.remove_game(game_id):
+                        print("Game and its matches deleted!")
+                    else:
+                        print("No game found with that ID.")
+                else:
+                    print("Deletion cancelled.")
+            except ValueError:
+                print("Invalid ID. Please enter a whole number.")
 
         elif choice == "0":
             print("See you next session!")

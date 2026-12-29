@@ -4,8 +4,9 @@ from settings import DB_PATH
 
 
 def get_connection() -> sqlite3.Connection:
-    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
-    return sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
 
 
 def init_db() -> None:
@@ -28,7 +29,7 @@ def init_db() -> None:
                     result TEXT NOT NULL CHECK(result IN ('Win', 'Loss', 'Draw')),
                     score TEXT NOT NULL,
                     note TEXT,
-                    FOREIGN KEY (game_id) REFERENCES games(id)
+                    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
                 )
             """)
             conn.commit()

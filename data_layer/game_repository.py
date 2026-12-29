@@ -38,3 +38,15 @@ def update_rank(game_id: int, new_rank: str) -> bool:
     except sqlite3.Error as e:
         print(f"Error updating rank: {e}")
         return False
+
+
+def delete_game(game_id: int) -> bool:
+    try:
+        with get_connection() as conn:
+            conn.execute("DELETE FROM matches WHERE game_id = ?", (game_id,))
+            cursor = conn.execute("DELETE FROM games WHERE id = ?", (game_id,))
+            conn.commit()
+            return cursor.rowcount > 0
+    except sqlite3.Error as e:
+        print(f"Error deleting game: {e}")
+        return False
