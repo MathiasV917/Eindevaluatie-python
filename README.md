@@ -8,6 +8,7 @@ A simple Python CLI tool to keep track of my competitive gaming matches, ranks, 
 - Update the rank of an existing game
 - Log a match (date, Win/Loss/Draw, score/KDA, optional note)
 - View match history and winrate per game
+- Delete a game and its linked matches
 - Export all matches to a CSV file (`exports/matches_report.csv`)
 
 ## Project Structure
